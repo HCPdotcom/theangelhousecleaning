@@ -455,6 +455,9 @@ const HomePage = () => {
           </div>
         </div>
       </section>
+      <p className="text-center text-xs text-gray-500 py-3 bg-white" data-testid="impact-site-verification">
+        Impact-Site-Verification: 9d3716c6-8a4b-4e83-9fe5-6dac2dba516a
+      </p>
     </div>
   );
 };
