@@ -245,6 +245,7 @@ class TestContactRegression:
     def test_contact_post(self, session):
         r = session.post(f"{API}/contact", json={
             "name": "TEST_Contact Regression",
+            "city": "Plano",
             "email": "test_contact@example.com",
             "phone": "9725550909",
             "serviceType": "commercial",
@@ -262,6 +263,7 @@ class TestContactRegression:
     def test_contact_expanded_payload_educational(self, session):
         r = session.post(f"{API}/contact", json={
             "name": "TEST_Edu Contact",
+            "city": "Plano",
             "email": "test_edu@example.com",
             "phone": "9725550111",
             "serviceType": "commercial",
@@ -277,6 +279,7 @@ class TestContactRegression:
     def test_contact_expanded_payload_government(self, session):
         r = session.post(f"{API}/contact", json={
             "name": "TEST_Gov Contact",
+            "city": "Plano",
             "email": "test_gov@example.com",
             "phone": "9725550222",
             "serviceType": "commercial",

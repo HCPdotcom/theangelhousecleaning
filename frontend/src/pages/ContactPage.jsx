@@ -293,7 +293,7 @@ const ContactPage = () => {
                             }`}
                             data-testid={`contact-service-${val}-btn`}
                           >
-                            <Icon size={18} />
+                            <Icon size={18} className="flex-shrink-0" />
                             {label}
                           </button>
                         ))}

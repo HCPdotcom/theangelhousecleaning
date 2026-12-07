@@ -51,3 +51,13 @@ Home · Commercial · Residential · About · Client Feedback (`/feedback`) · C
 - New public assets: /og-angel-house-1200x630.png (branded logo image), /favicon.ico, /angel-icon-192.png, /apple-touch-icon.png (logo icon crop).
 - Deployed & verified on production: non-www 200; www 308-redirects to non-www; tags present in initial HTML.
 - Open: homepage hero background stock photo shows a visible watermark (left edge) — replace with licensed/own photo.
+
+## 2026-12-07 — Hero, per-page SEO, structured data, quote alerts
+- Hero: AdobeStock watermarked image replaced by AI-generated crew photo /images/crew-hero.jpg (Latina crew, navy polos) — not a real crew photo; swap when the owners have one.
+- Per-page meta: src/seo/pages.json (single source) + useSeo hook; post-build scripts/prerender-meta.js writes build/<route>/index.html so the first HTML has the right title and OG tags (verified live). Share images: og-commercial/residential/contact-1200x630.jpg, homepage og-angel-house-1200x630.png.
+- JSON-LD HouseCleaning service-area business (no street address), areaServed 9 cities, offer catalog. robots.txt (Disallow /admin) + sitemap.xml (6 URLs).
+- Contact page: isPartner derived from URL (fixes the partner form staying open); "Corporate Office — not a walk-in location"; footer shows city only.
+- Quote form: required city; optional Call/Text/Email preference; reachability rules enforced in backend model_validator.
+- Quote alerts: Emergent managed email (EMERGENT_EMAIL_KEY, EMAIL_FROM_NAME, QUOTE_ALERT_EMAIL=info@theangelhousecleaning.com). Sent in a background task with retries; emailSent flag. Partner inquiries and reviews send no alerts (review alerts paused).
+- Live tests 2026-12-07: "TEST Residential Quote - please ignore" (Frisco, Text) and "TEST Commercial Quote - please ignore" (McKinney, no preference) both emailSent=True.
+- Backlog: real crew photo; review alerts (paused); Google review URL; branded capability PDF; Search Console + GBP setup by the owners.

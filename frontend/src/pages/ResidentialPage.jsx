@@ -218,6 +218,15 @@ const ResidentialPage = () => {
         </div>
       </section>
 
+      <section className="py-16 bg-[#12122a] border-t border-[#66CC33]/10" data-testid="residential-service-area">
+        <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
+          <h2 className="font-display text-3xl font-bold text-white mb-4">House Cleaning Across North Dallas</h2>
+          <p className="text-[#a0a0b0] leading-relaxed">
+            Recurring house cleaning, deep cleaning, and move-in/move-out cleaning for homes in Celina, Prosper, Frisco, McKinney, Plano, and Allen. We come to you — contact us to confirm service for your neighborhood.
+          </p>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="py-24 bg-[#191970] relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">

@@ -9,6 +9,8 @@ from pathlib import Path
 from pydantic import BaseModel, EmailStr, Field, ConfigDict, field_validator, model_validator
 from typing import List, Optional
 import uuid
+import asyncio
+import re
 from datetime import datetime, timezone
 
 from services.email_service import send_contact_notification, send_review_notification
@@ -97,7 +99,7 @@ class ContactCreate(BaseModel):
     @model_validator(mode="after")
     def _check_reachability(self):
         phone = (self.phone or "").strip()
-        if phone and len(phone) < 7:
+        if phone and len(re.sub(r"\D", "", phone)) < 7:
             raise ValueError("Please enter a valid phone number.")
         if self.isPartnerInquiry:
             if not self.email or not phone:
@@ -141,6 +143,18 @@ class ContactResponse(BaseModel):
     message: str
 
 
+_background_tasks: set = set()
+
+
+async def _deliver_quote_alert(doc: dict) -> None:
+    for delay in (30, 120, 600, 1800, 0):
+        if await send_contact_notification(doc):
+            await db.contacts.update_one({"id": doc["id"]}, {"$set": {"emailSent": True}})
+            return
+        await asyncio.sleep(delay)
+    logger.error("Quote alert for %s not delivered after 5 attempts", doc["id"])
+
+
 @api_router.post("/contact", response_model=ContactResponse, status_code=201)
 async def create_contact(payload: ContactCreate):
     # Partner inquiries must include a message describing their company.
@@ -178,13 +192,11 @@ async def create_contact(payload: ContactCreate):
             detail="We couldn't save your request. Please try again or call us directly.",
         )
 
-    # Quote alerts only (not partner inquiries); never blocks the response.
-    email_ok = False if doc["isPartnerInquiry"] else await send_contact_notification(doc)
-    if email_ok:
-        try:
-            await db.contacts.update_one({"id": doc["id"]}, {"$set": {"emailSent": True}})
-        except Exception as exc:  # noqa: BLE001
-            logger.warning("Could not flag emailSent for %s: %s", doc["id"], exc)
+    # Quote alerts only (not partner inquiries); sent in the background so the response is never delayed.
+    if not doc["isPartnerInquiry"]:
+        task = asyncio.create_task(_deliver_quote_alert(dict(doc)))
+        _background_tasks.add(task)
+        task.add_done_callback(_background_tasks.discard)
 
     logger.info(
         "New contact submission %s (%s, partner=%s)",

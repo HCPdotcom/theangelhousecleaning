@@ -177,8 +177,12 @@ const AdminContactsPage = () => {
                     )}
                   </div>
                   <div className="text-[#a0a0b0] text-sm flex flex-wrap gap-x-4 gap-y-1">
-                    <span><span className="text-white/70">Email:</span> {c.email}</span>
-                    <span><span className="text-white/70">Phone:</span> {c.phone}</span>
+                    <span><span className="text-white/70">Email:</span> {c.email || 'Not provided'}</span>
+                    <span><span className="text-white/70">Phone:</span> {c.phone || 'Not provided'}</span>
+                    {c.city && <span data-testid="admin-contact-city"><span className="text-white/70">City:</span> {c.city}</span>}
+                    {!c.isPartnerInquiry && (
+                      <span data-testid="admin-contact-preference"><span className="text-white/70">Prefers:</span> {{ call: 'Call', text: 'Text', email: 'Email' }[c.preferredContact] || 'No preference specified'}</span>
+                    )}
                     {c.propertyType && <span><span className="text-white/70">Type:</span> {c.propertyType}</span>}
                     {c.squareFootage && <span><span className="text-white/70">Sq ft:</span> {c.squareFootage}</span>}
                     {c.frequency && <span><span className="text-white/70">Frequency:</span> {c.frequency}</span>}
@@ -310,13 +314,17 @@ const InviteModal = ({ contact, onClose }) => {
           </div>
 
           <div className="flex flex-wrap justify-between gap-3 pt-2 border-t border-white/5">
-            <a
-              href={`mailto:${contact.email}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`}
-              className="btn-secondary text-sm py-2.5 px-4"
-              data-testid="invite-open-mail-btn"
-            >
-              <MailOpen size={14} /> Open in Mail
-            </a>
+            {contact.email ? (
+              <a
+                href={`mailto:${contact.email}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`}
+                className="btn-secondary text-sm py-2.5 px-4"
+                data-testid="invite-open-mail-btn"
+              >
+                <MailOpen size={14} /> Open in Mail
+              </a>
+            ) : (
+              <span className="text-[#a0a0b0] text-sm self-center" data-testid="invite-no-email-note">No email on file — use the text version.</span>
+            )}
             <button onClick={onClose} className="btn-primary text-sm py-2.5 px-5" data-testid="invite-done-btn">
               Done
             </button>

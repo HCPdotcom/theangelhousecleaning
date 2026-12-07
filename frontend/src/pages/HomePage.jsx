@@ -325,6 +325,9 @@ const HomePage = () => {
           <p className="text-[#a0a0b0] max-w-2xl mx-auto">
             Serving Dallas, North Dallas, and surrounding communities — contact us to confirm coverage for your location.
           </p>
+          <p className="text-white/70 text-sm mt-3" data-testid="home-service-cities">
+            Including Celina, Prosper, Frisco, McKinney, and Plano.
+          </p>
         </div>
       </section>
 

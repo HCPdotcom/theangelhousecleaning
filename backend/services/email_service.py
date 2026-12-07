@@ -97,7 +97,7 @@ async def _send(*, to: str, subject: str, html: str, reply_to: str | None) -> st
     payload = {"to": [to], "subject": subject, "html": html, "from_name": os.environ["EMAIL_FROM_NAME"]}
     if reply_to:
         payload["contact_email"] = reply_to
-    async with httpx.AsyncClient(timeout=30) as client:
+    async with httpx.AsyncClient(timeout=20) as client:
         resp = await client.post(
             f"{EMAIL_BASE_URL}/api/v1/email/send",
             headers={"X-Email-Key": os.environ["EMERGENT_EMAIL_KEY"]},

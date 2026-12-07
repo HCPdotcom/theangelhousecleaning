@@ -1,0 +1,43 @@
+{
+  "summary": "Tested the SEO/hero/quote-form/quote-alert release on the preview URL. Backend: 24/24 new pytest tests pass (tests/test_quote_contact_seo.py): city required, Call/Text need phone, Email needs email, no preference needs phone or email, short phone rejected, bad preference and bad email rejected (422 with friendly messages), partner needs email+phone+message, residential and commercial quotes return 201 and log 'Quote alert sent for <id>', partner inquiries return 201 and send no alert, admin contacts needs a login and returns city/preferredContact/emailSent, robots.txt, sitemap.xml, the 4 OG images and crew-hero.jpg return 200. The older regression suite tests/test_reviews_admin.py had 4 contact tests failing only because they sent no city (expected under the new rule). I added city to those payloads and now 26/26 pass. Frontend: the hero uses /images/crew-hero.jpg (loads, naturalWidth 1264) and no AdobeStock is referenced. document.title, og:title, og:description, og:image, twitter:image, og:url and canonical are correct on /, /commercial, /residential and /contact, both on direct load and on in-app navigation. Header Contact opens the quote form, footer Become a Partner opens the partner form, and header Contact (and Get a Quote) switch back to the quote form after the partner form (regression fixed). The in-page partner link and 'Request a quote instead' both work. Preference buttons toggle and deselect, and phone/email required flags follow the choice. The no-contact error toast, the city required check, success toast, form reset and partner success toast all work. The Corporate Office note is shown. At 390px there is no horizontal overflow. /feedback submits, admin login goes to /admin/reviews, and /admin/contacts shows phone-only and email-only contacts without crashing. JSON-LD HouseCleaning has no streetAddress. One real problem found: 1 of about 9 quote alert sends hit a 30s httpx ConnectTimeout. The request is held for the whole 30s, the frontend axios timeout of 15s fires first, and the customer sees an error toast even though the contact was saved and the alert was never sent.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "POST /api/contact", "issue": "The quote alert email is sent inside the request (await send_contact_notification, httpx timeout=30). Seen in testing: contact 8d8e0962 had httpcore.ConnectTimeout after 30s ('Quote alert failed'). The API returned 201 only after about 30s, but the frontend axios timeout (15s) had already fired. The user saw the generic error toast and the form was not reset, even though the record was saved. Customers will likely resubmit (duplicate leads), and the failed alert is never retried, so the company inbox misses that lead. About 1 in 9 sends in this session.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "POST /api/contact", "issue": "Phone check is length only (>=7 chars), so 'abcdefg' is accepted as a phone number."},
+      {"endpoint": "GET /api/contact and GET /api/admin/contacts", "issue": "These two endpoints are duplicates (same query, different limit). Consider removing one."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "Quote submit when the email provider is slow", "issue": "The axios timeout (15000ms) is shorter than the backend email timeout (30s). The UI shows 'Something went wrong...' although the quote was saved.", "affected_selectors": ["[data-testid=contact-submit-btn]"]}
+    ],
+    "design_issues": [
+      {"screen": "Contact form, 390px mobile", "issues": ["The Building2 icon in the Commercial service button is squeezed to 7x18px. Add flex-shrink-0 to the icon or allow the button text to wrap."]},
+      {"screen": "/admin/contacts", "issues": ["Contact cards show the new city and preferredContact fields nowhere.", "Contacts with no email show an empty 'Email:' label (same for an empty 'Phone:'). Show 'Not provided' or hide the label.", "The invite modal 'Open in Mail' button builds 'mailto:?subject=...' when the contact has no email. Hide or disable it in that case."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_quote_contact_seo.py", "/app/backend/tests/test_reviews_admin.py", "/app/test_reports/pytest/pytest_quote.xml"],
+  "action_items": [
+    "HIGH: In create_contact, send the quote alert in the background so the response does not wait on email, using FastAPI BackgroundTasks or asyncio.create_task, then set emailSent once the send succeeds. Also lower the httpx timeout to about 10s, add 1-2 retries for ConnectTimeout, and keep the frontend axios timeout longer than the backend's worst-case time.",
+    "Show city and preferred contact on /admin/contacts cards. Hide empty Email/Phone labels and the 'Open in Mail' button when there is no email.",
+    "Mobile: add flex-shrink-0 to the service-type button icons on ContactPage.",
+    "Optional: stricter phone validation, for example at least 7 digits."
+  ],
+  "critical_code_review_comments": [
+    "server.py create_contact: awaiting the third-party email send inside the request is the cause of the timeout and error-toast issue above.",
+    "ContactPage: isPartner comes from the URL and the useEffect syncs isPartnerInquiry correctly, so header Contact after the partner form is fixed. If a user switches from quote to partner mode after typing a city, the hidden city value is still sent. This is harmless.",
+    "The dev server returns the base index.html for every route, so per-route meta in raw HTML only exists after build plus prerender-meta.js. That script was reviewed, not run (per instructions). It throws if any tag is missing, which is good fail-fast behavior.",
+    "Header nav links have no data-testid. Tests used header a[href] selectors."
+  ],
+  "updated_files": ["/app/backend/tests/test_quote_contact_seo.py (new)", "/app/backend/tests/test_reviews_admin.py (added city to the 3 contact payloads to match the new required-city rule)"],
+  "success_rate": {"backend": "100% of tests (50/50); 1 intermittent email-timeout defect seen in UI flow", "frontend": "~95%"},
+  "flaky_tests": ["Quote alert email send: 1 ConnectTimeout out of about 9 sends (~11%) in this session"],
+  "seed_data_creation": "None kept. Removed all 11 contacts and 7 reviews my runs created, deleting by id. Left alone 3 contacts that existed before my run (named 'QA DEV TEST' x2 and 'QA', created 21:54, before my testing) for the main agent to remove.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run backend tests with: REACT_APP_BACKEND_URL=<preview> pytest tests/ -p no:randomly (test_quote_contact_seo.py uses a module-level CREATED list, so run it serially). Quote alerts go to delivered@resend.dev (sandbox). Check /var/log/supervisor/backend.err.log for 'Quote alert sent|failed for <id>'. test_reviews_admin.py creates TEST_Alice/Bob/Carol reviews and TEST_ contacts and does not clean them up, so delete them by id afterwards. Admin: theangelhc@gmail.com / VaultRiver!CleanOps47.",
+  "rca of the issue": "Quote submit error toast although the quote was saved: create_contact awaits send_contact_notification, and its httpx client has a 30s timeout. When integrations.emergentagent.com is slow to connect (seen: httpcore.ConnectTimeout at 30s), the HTTP response is held for 30s, longer than the frontend axios timeout of 15s. Repro: occurred on its own in the browser at 21:57:23 (contact 8d8e0962). Fix: decouple the email send from the response (background task plus retry) and align the timeouts."
+}
