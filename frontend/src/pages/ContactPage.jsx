@@ -15,6 +15,7 @@ import {
   Star
 } from 'lucide-react';
 import { companyInfo } from '../data/mock';
+import { useSeo } from '../seo/useSeo';
 import { toast } from 'sonner';
 
 const API_BASE = `${process.env.REACT_APP_BACKEND_URL}/api`;
@@ -24,6 +25,8 @@ const emptyForm = {
   businessName: '',
   email: '',
   phone: '',
+  city: '',
+  preferredContact: '',
   serviceType: 'commercial',
   propertyType: '',
   squareFootage: '',
@@ -32,18 +35,48 @@ const emptyForm = {
   isPartnerInquiry: false
 };
 
+const CONTACT_OPTIONS = [['call', 'Call'], ['text', 'Text'], ['email', 'Email']];
+
+const ContactPreference = ({ value, onChange }) => (
+  <div>
+    <label className="block text-white font-medium mb-2">
+      How would you like us to reach you? <span className="text-[#a0a0b0] font-normal text-sm">(optional)</span>
+    </label>
+    <div className="grid grid-cols-3 gap-3" role="radiogroup" data-testid="contact-preference-group">
+      {CONTACT_OPTIONS.map(([val, label]) => (
+        <button
+          key={val}
+          type="button"
+          role="radio"
+          aria-checked={value === val}
+          onClick={() => onChange(value === val ? '' : val)}
+          className={`p-3 rounded-lg border transition-colors ${
+            value === val
+              ? 'bg-[#66CC33] border-[#66CC33] text-[#0a0a1a]'
+              : 'bg-transparent border-[#66CC33]/30 text-white hover:border-[#66CC33]'
+          }`}
+          data-testid={`contact-preference-${val}-btn`}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  </div>
+);
+
 const ContactPage = () => {
+  useSeo('/contact');
   const location = useLocation();
-  const [isPartner, setIsPartner] = useState(false);
+  const isPartner = new URLSearchParams(location.search).get('partner') === 'true';
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState(emptyForm);
+  const pref = formData.preferredContact;
+  const phoneRequired = isPartner || pref === 'call' || pref === 'text';
+  const emailRequired = isPartner || pref === 'email';
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
-    if (params.get('partner') === 'true') {
-      setIsPartner(true);
-      setFormData(prev => ({ ...prev, isPartnerInquiry: true }));
-    }
+    setFormData(prev => ({ ...prev, isPartnerInquiry: params.get('partner') === 'true' }));
     if (params.get('intent') === 'walkthrough') {
       setFormData(prev => ({
         ...prev,
@@ -63,6 +96,10 @@ const ContactPage = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (isSubmitting) return;
+    if (!isPartner && !formData.preferredContact && !formData.phone.trim() && !formData.email.trim()) {
+      toast.error('Please provide a phone number or an email address so we can reach you.');
+      return;
+    }
     setIsSubmitting(true);
 
     try {
@@ -76,7 +113,7 @@ const ContactPage = () => {
     } catch (err) {
       const detail = err?.response?.data?.detail;
       const msg = Array.isArray(detail)
-        ? detail.map((d) => d.msg).join(', ')
+        ? detail.map((d) => String(d.msg).replace(/^Value error, /, '')).join(', ')
         : typeof detail === 'string'
           ? detail
           : 'Something went wrong sending your request. Please try again or call us directly.';
@@ -161,10 +198,13 @@ const ContactPage = () => {
                     <MapPin className="text-[#66CC33]" size={24} />
                   </div>
                   <div>
-                    <div className="text-white font-semibold mb-1">Address</div>
+                    <div className="text-white font-semibold mb-1">Corporate Office</div>
                     <div className="text-[#a0a0b0]">
                       {companyInfo.address.street}<br />
                       {companyInfo.address.city}, {companyInfo.address.state} {companyInfo.address.zip}
+                    </div>
+                    <div className="text-[#a0a0b0] text-xs mt-2" data-testid="contact-office-note">
+                      Not a walk-in location — we clean at your home or business.
                     </div>
                   </div>
                 </div>
@@ -190,23 +230,30 @@ const ContactPage = () => {
                   <p className="text-white/70 text-sm mb-4">
                     Interested in partnering with us? We're expanding our network.
                   </p>
-                  <button
-                    onClick={() => {
-                      setIsPartner(true);
-                      setFormData(prev => ({ ...prev, isPartnerInquiry: true }));
-                    }}
+                  <Link
+                    to="/contact?partner=true"
                     className="text-[#66CC33] font-medium flex items-center gap-2 hover:gap-3 transition-all text-sm"
+                    data-testid="contact-become-partner-link"
                   >
                     Become a Partner <ArrowRight size={16} />
-                  </button>
+                  </Link>
                 </div>
+              )}
+              {isPartner && (
+                <Link
+                  to="/contact"
+                  className="mt-8 inline-flex items-center gap-2 text-[#66CC33] font-medium text-sm hover:underline"
+                  data-testid="contact-back-to-quote-link"
+                >
+                  Looking for cleaning service? Request a quote instead <ArrowRight size={16} />
+                </Link>
               )}
             </div>
 
             {/* Contact Form */}
             <div className="lg:col-span-2">
               <div className="card-dark p-8 md:p-10">
-                <h2 className="font-display text-2xl font-bold text-white mb-2">
+                <h2 className="font-display text-2xl font-bold text-white mb-2" data-testid="contact-form-heading">
                   {isPartner ? 'Partnership Inquiry' : 'Request a Quote'}
                 </h2>
                 <p className="text-[#a0a0b0] mb-8">
@@ -216,7 +263,7 @@ const ContactPage = () => {
                   }
                 </p>
 
-                <form onSubmit={handleSubmit} className="space-y-6" data-testid="contact-form">
+                <form onSubmit={handleSubmit} className="space-y-6" data-testid="contact-form" data-form-mode={isPartner ? 'partner' : 'quote'}>
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
                       <label className="block text-white font-medium mb-2">Your Name *</label>
@@ -232,64 +279,81 @@ const ContactPage = () => {
                       />
                     </div>
                     <div>
-                      <label className="block text-white font-medium mb-2">Email *</label>
-                      <input
-                        type="email"
-                        name="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        required
-                        className="input-dark w-full"
-                        placeholder="john@example.com"
-                        data-testid="contact-email-input"
-                      />
+                      <label className="block text-white font-medium mb-2">Service Type *</label>
+                      <div className="grid grid-cols-2 gap-3">
+                        {[['commercial', 'Commercial', Building2], ['residential', 'Residential', Home]].map(([val, label, Icon]) => (
+                          <button
+                            key={val}
+                            type="button"
+                            onClick={() => setFormData(prev => ({ ...prev, serviceType: val }))}
+                            className={`flex items-center justify-center gap-2 p-3 rounded-lg border transition-all ${
+                              formData.serviceType === val
+                                ? 'bg-[#66CC33] border-[#66CC33] text-[#0a0a1a]'
+                                : 'bg-transparent border-[#66CC33]/30 text-white hover:border-[#66CC33]'
+                            }`}
+                            data-testid={`contact-service-${val}-btn`}
+                          >
+                            <Icon size={18} />
+                            {label}
+                          </button>
+                        ))}
+                      </div>
                     </div>
                   </div>
 
+                  {!isPartner && (
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div>
+                        <label className="block text-white font-medium mb-2">City where cleaning is needed *</label>
+                        <input
+                          type="text"
+                          name="city"
+                          value={formData.city}
+                          onChange={handleChange}
+                          required
+                          maxLength={80}
+                          className="input-dark w-full"
+                          placeholder="e.g. Frisco"
+                          data-testid="contact-city-input"
+                        />
+                      </div>
+                      <ContactPreference
+                        value={formData.preferredContact}
+                        onChange={(v) => setFormData(prev => ({ ...prev, preferredContact: v }))}
+                      />
+                    </div>
+                  )}
+
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
-                      <label className="block text-white font-medium mb-2">Phone *</label>
+                      <label className="block text-white font-medium mb-2">
+                        Phone {phoneRequired ? '*' : <span className="text-[#a0a0b0] font-normal text-sm">(phone or email required)</span>}
+                      </label>
                       <input
                         type="tel"
                         name="phone"
                         value={formData.phone}
                         onChange={handleChange}
-                        required
+                        required={phoneRequired}
                         className="input-dark w-full"
                         placeholder="(972) 555-1234"
                         data-testid="contact-phone-input"
                       />
                     </div>
                     <div>
-                      <label className="block text-white font-medium mb-2">Service Type *</label>
-                      <div className="grid grid-cols-2 gap-3">
-                        <button
-                          type="button"
-                          onClick={() => setFormData(prev => ({ ...prev, serviceType: 'commercial' }))}
-                          className={`flex items-center justify-center gap-2 p-3 rounded-lg border transition-all ${
-                            formData.serviceType === 'commercial'
-                              ? 'bg-[#66CC33] border-[#66CC33] text-[#0a0a1a]'
-                              : 'bg-transparent border-[#66CC33]/30 text-white hover:border-[#66CC33]'
-                          }`}
-                          data-testid="contact-service-commercial-btn"
-                        >
-                          <Building2 size={18} />
-                          Commercial
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setFormData(prev => ({ ...prev, serviceType: 'residential' }))}
-                          className={`flex items-center justify-center gap-2 p-3 rounded-lg border transition-all ${
-                            formData.serviceType === 'residential'
-                              ? 'bg-[#66CC33] border-[#66CC33] text-[#0a0a1a]'
-                              : 'bg-transparent border-[#66CC33]/30 text-white hover:border-[#66CC33]'
-                          }`}
-                          data-testid="contact-service-residential-btn"
-                        >
-                          <Home size={18} />
-                          Residential
-                        </button>
-                      </div>
+                      <label className="block text-white font-medium mb-2">
+                        Email {emailRequired ? '*' : <span className="text-[#a0a0b0] font-normal text-sm">(phone or email required)</span>}
+                      </label>
+                      <input
+                        type="email"
+                        name="email"
+                        value={formData.email}
+                        onChange={handleChange}
+                        required={emailRequired}
+                        className="input-dark w-full"
+                        placeholder="john@example.com"
+                        data-testid="contact-email-input"
+                      />
                     </div>
                   </div>
 

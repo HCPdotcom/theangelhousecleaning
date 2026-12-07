@@ -15,6 +15,7 @@ import {
   Repeat
 } from 'lucide-react';
 import { companyInfo, residentialServices, images } from '../data/mock';
+import { useSeo } from '../seo/useSeo';
 
 const iconMap = {
   Home: Home,
@@ -23,6 +24,7 @@ const iconMap = {
 };
 
 const ResidentialPage = () => {
+  useSeo('/residential');
   return (
     <div className="overflow-hidden">
       {/* Hero Section */}

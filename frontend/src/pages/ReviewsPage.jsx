@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { companyInfo } from '../data/mock';
+import { useSeo } from '../seo/useSeo';
 
 const API_BASE = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
@@ -78,6 +79,7 @@ const StarRow = ({ rating }) => (
 );
 
 const ReviewsPage = () => {
+  useSeo('/feedback');
   const location = useLocation();
   const [formData, setFormData] = useState(emptyForm);
   const [isSubmitting, setIsSubmitting] = useState(false);

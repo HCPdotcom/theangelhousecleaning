@@ -6,7 +6,7 @@ from pymongo import ReturnDocument
 import os
 import logging
 from pathlib import Path
-from pydantic import BaseModel, EmailStr, Field, ConfigDict
+from pydantic import BaseModel, EmailStr, Field, ConfigDict, field_validator, model_validator
 from typing import List, Optional
 import uuid
 from datetime import datetime, timezone
@@ -77,8 +77,10 @@ async def get_status_checks():
 
 class ContactCreate(BaseModel):
     name: str = Field(min_length=1, max_length=120)
-    email: EmailStr
-    phone: str = Field(min_length=5, max_length=40)
+    email: Optional[EmailStr] = None
+    phone: Optional[str] = Field(default="", max_length=40)
+    city: Optional[str] = Field(default="", max_length=80)
+    preferredContact: Optional[str] = Field(default="", pattern="^(|call|text|email)$")
     serviceType: str = Field(pattern="^(commercial|residential)$")
     businessName: Optional[str] = ""
     propertyType: Optional[str] = ""
@@ -87,14 +89,41 @@ class ContactCreate(BaseModel):
     message: Optional[str] = ""
     isPartnerInquiry: bool = False
 
+    @field_validator("email", mode="before")
+    @classmethod
+    def _blank_email(cls, v):
+        return v.strip() or None if isinstance(v, str) else v
+
+    @model_validator(mode="after")
+    def _check_reachability(self):
+        phone = (self.phone or "").strip()
+        if phone and len(phone) < 7:
+            raise ValueError("Please enter a valid phone number.")
+        if self.isPartnerInquiry:
+            if not self.email or not phone:
+                raise ValueError("Please provide both an email address and a phone number.")
+            return self
+        if not (self.city or "").strip():
+            raise ValueError("Please tell us the city where cleaning is needed.")
+        pref = self.preferredContact
+        if pref in ("call", "text") and not phone:
+            raise ValueError(f"Please enter a phone number so we can {pref} you.")
+        if pref == "email" and not self.email:
+            raise ValueError("Please enter an email address so we can email you.")
+        if not phone and not self.email:
+            raise ValueError("Please provide a phone number or an email address.")
+        return self
+
 
 class Contact(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
     id: str
     name: str
-    email: EmailStr
-    phone: str
+    email: Optional[str] = ""
+    phone: Optional[str] = ""
+    city: Optional[str] = ""
+    preferredContact: Optional[str] = ""
     serviceType: str
     businessName: Optional[str] = ""
     propertyType: Optional[str] = ""
@@ -125,8 +154,10 @@ async def create_contact(payload: ContactCreate):
     doc = {
         "id": str(uuid.uuid4()),
         "name": payload.name.strip(),
-        "email": payload.email.lower().strip(),
-        "phone": payload.phone.strip(),
+        "email": (payload.email or "").lower().strip(),
+        "phone": (payload.phone or "").strip(),
+        "city": (payload.city or "").strip(),
+        "preferredContact": payload.preferredContact or "",
         "serviceType": payload.serviceType,
         "businessName": (payload.businessName or "").strip(),
         "propertyType": (payload.propertyType or "").strip(),
@@ -134,7 +165,7 @@ async def create_contact(payload: ContactCreate):
         "frequency": (payload.frequency or "").strip(),
         "message": (payload.message or "").strip(),
         "isPartnerInquiry": payload.isPartnerInquiry,
-        "emailSent": False,  # Flip to True once Resend integration is added.
+        "emailSent": False,
         "createdAt": now.isoformat(),
     }
 
@@ -147,9 +178,8 @@ async def create_contact(payload: ContactCreate):
             detail="We couldn't save your request. Please try again or call us directly.",
         )
 
-    # Best-effort email notification. Disabled automatically when RESEND_API_KEY
-    # is empty; never blocks the user-facing response.
-    email_ok = await send_contact_notification(doc)
+    # Quote alerts only (not partner inquiries); never blocks the response.
+    email_ok = False if doc["isPartnerInquiry"] else await send_contact_notification(doc)
     if email_ok:
         try:
             await db.contacts.update_one({"id": doc["id"]}, {"$set": {"emailSent": True}})

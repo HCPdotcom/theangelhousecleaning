@@ -147,8 +147,8 @@ const Footer = () => {
               <li className="flex items-start gap-3 text-[#a0a0b0]">
                 <MapPin size={20} className="text-[#66CC33] mt-0.5 flex-shrink-0" />
                 <span>
-                  {companyInfo.address.street}<br />
-                  {companyInfo.address.city}, {companyInfo.address.state} {companyInfo.address.zip}
+                  Corporate Office: {companyInfo.address.city}, {companyInfo.address.state}<br />
+                  <span className="text-xs">We clean at your home or business.</span>
                 </span>
               </li>
               <li className="flex items-start gap-3 text-[#a0a0b0]">

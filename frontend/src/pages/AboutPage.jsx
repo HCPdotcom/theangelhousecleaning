@@ -13,8 +13,10 @@ import {
   Heart
 } from 'lucide-react';
 import { companyInfo, images } from '../data/mock';
+import { useSeo } from '../seo/useSeo';
 
 const AboutPage = () => {
+  useSeo('/about');
   return (
     <div className="overflow-hidden">
       {/* Hero Section */}

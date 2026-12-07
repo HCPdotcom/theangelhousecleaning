@@ -20,6 +20,7 @@ import {
   Download
 } from 'lucide-react';
 import { companyInfo, commercialServices, images } from '../data/mock';
+import { useSeo } from '../seo/useSeo';
 
 const iconMap = {
   Building2: Building2,
@@ -31,6 +32,7 @@ const iconMap = {
 };
 
 const CommercialPage = () => {
+  useSeo('/commercial');
   return (
     <div className="overflow-hidden">
       {/* Hero Section */}

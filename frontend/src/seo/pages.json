@@ -1,0 +1,59 @@
+{
+  "siteUrl": "https://theangelhousecleaning.com",
+  "pages": {
+    "/": {
+      "title": "The Angel House Cleaning | House & Office Cleaning in North Dallas",
+      "ogTitle": "The Angel House Cleaning",
+      "description": "House cleaning, deep cleaning, move-out cleaning, and office cleaning in Celina, Prosper, Frisco, and McKinney. Request a quote today.",
+      "image": "/og-angel-house-1200x630.png",
+      "imageType": "image/png",
+      "imageAlt": "The Angel House Cleaning logo — House & Office Cleaning in North Dallas",
+      "summary": "The Angel House Cleaning provides commercial and residential cleaning — office cleaning, janitorial services, house cleaning, deep cleaning, and move-in/move-out cleaning — for homes and businesses in Celina, Prosper, Frisco, McKinney, Plano, Allen, Richardson, Carrollton, and Dallas, Texas. Professional cleaning since 2005. Call 972-836-8242 or request a free quote."
+    },
+    "/commercial": {
+      "title": "Commercial Cleaning in North Dallas | The Angel House Cleaning",
+      "ogTitle": "Commercial Cleaning in North Dallas",
+      "description": "Office, medical, retail, educational, and facility cleaning with consistent crews and customized cleaning plans across Dallas and North Dallas. Schedule a free walk-through.",
+      "image": "/og-commercial-1200x630.jpg",
+      "imageType": "image/jpeg",
+      "imageAlt": "The Angel House Cleaning commercial cleaning crew in an office lobby",
+      "summary": "Commercial cleaning and janitorial services from The Angel House Cleaning: office cleaning, medical and dental office cleaning, retail, educational, government and municipal facilities, small warehouses, and professional buildings. Customized cleaning plans, consistent crews, and reliable scheduling for businesses across Dallas and North Dallas, including Celina, Prosper, Frisco, McKinney, and Plano. Call 972-836-8242 to schedule a walk-through."
+    },
+    "/residential": {
+      "title": "House Cleaning in North Dallas | The Angel House Cleaning",
+      "ogTitle": "House Cleaning in North Dallas",
+      "description": "Recurring house cleaning, deep cleaning, and move-in/move-out cleaning in Celina, Prosper, Frisco, and McKinney. Request a free quote today.",
+      "image": "/og-residential-1200x630.jpg",
+      "imageType": "image/jpeg",
+      "imageAlt": "The Angel House Cleaning house cleaner wiping a kitchen counter",
+      "summary": "Residential cleaning from The Angel House Cleaning: weekly, bi-weekly, and monthly house cleaning, deep cleaning, and move-in/move-out cleaning for homes, apartments, condos, and townhouses in Celina, Prosper, Frisco, McKinney, Plano, Allen, and surrounding North Dallas communities. Call 972-836-8242 or request a free quote."
+    },
+    "/contact": {
+      "title": "Request a Cleaning Quote | The Angel House Cleaning",
+      "ogTitle": "Request a Cleaning Quote",
+      "description": "Request a free quote for house or office cleaning in Celina, Prosper, Frisco, McKinney, and North Dallas. Call 972-836-8242 or send us a message.",
+      "image": "/og-contact-1200x630.jpg",
+      "imageType": "image/jpeg",
+      "imageAlt": "Request a free cleaning quote from The Angel House Cleaning",
+      "summary": "Contact The Angel House Cleaning for a free commercial or residential cleaning quote. We clean homes and businesses in Celina, Prosper, Frisco, McKinney, Plano, Allen, Richardson, Carrollton, and Dallas. Call 972-836-8242."
+    },
+    "/about": {
+      "title": "About Us | The Angel House Cleaning",
+      "ogTitle": "About The Angel House Cleaning",
+      "description": "Professional commercial and residential cleaning since 2005, serving Dallas, North Dallas, and surrounding communities.",
+      "image": "/og-angel-house-1200x630.png",
+      "imageType": "image/png",
+      "imageAlt": "The Angel House Cleaning logo",
+      "summary": "The Angel House Cleaning has provided professional commercial and residential cleaning since 2005 for homes and businesses across Dallas and North Dallas, including Celina, Prosper, Frisco, and McKinney."
+    },
+    "/feedback": {
+      "title": "Client Feedback | The Angel House Cleaning",
+      "ogTitle": "Share Your Experience",
+      "description": "Share your experience with The Angel House Cleaning. Your feedback helps us serve homes and businesses across North Dallas.",
+      "image": "/og-angel-house-1200x630.png",
+      "imageType": "image/png",
+      "imageAlt": "The Angel House Cleaning logo",
+      "summary": "Share feedback about your residential or commercial cleaning service from The Angel House Cleaning."
+    }
+  }
+}

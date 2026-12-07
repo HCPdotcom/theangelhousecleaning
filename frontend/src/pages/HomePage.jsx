@@ -27,6 +27,7 @@ import {
   Repeat
 } from 'lucide-react';
 import { companyInfo, images, testimonials } from '../data/mock';
+import { useSeo } from '../seo/useSeo';
 
 const industries = [
   { name: 'Offices', icon: Building2 },
@@ -51,12 +52,13 @@ const processSteps = [
 ];
 
 const HomePage = () => {
+  useSeo('/');
   return (
     <div className="overflow-hidden" data-testid="home-page">
       {/* Hero */}
       <section className="relative min-h-screen flex items-center" data-testid="home-hero">
         <div className="absolute inset-0">
-          <img src={images.hero} alt="Commercial and Residential Cleaning Partner" className="w-full h-full object-cover" />
+          <img src={images.hero} alt="The Angel House Cleaning crew in an office lobby" className="w-full h-full object-cover" />
           <div className="absolute inset-0 hero-overlay" />
         </div>
 
