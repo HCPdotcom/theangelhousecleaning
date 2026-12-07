@@ -44,3 +44,10 @@ Home · Commercial · Residential · About · Client Feedback (`/feedback`) · C
 - `/app/frontend/public/capability-statement.txt` (placeholder).
 - `/app/memory/test_credentials.md` — current admin credentials.
 - `/app/contracts.md` — API contract doc.
+
+## 2026-12-07 — SEO / social metadata
+- Added Impact-Site-Verification line (Chewy) at bottom of homepage.
+- index.html: static title "The Angel House Cleaning | House & Office Cleaning in North Dallas", meta description, canonical, OG + Twitter tags.
+- New public assets: /og-angel-house-1200x630.png (branded logo image), /favicon.ico, /angel-icon-192.png, /apple-touch-icon.png (logo icon crop).
+- Deployed & verified on production: non-www 200; www 308-redirects to non-www; tags present in initial HTML.
+- Open: homepage hero background stock photo shows a visible watermark (left edge) — replace with licensed/own photo.
