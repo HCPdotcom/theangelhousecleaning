@@ -11,13 +11,11 @@ import {
   CheckCircle,
   Shield,
   Phone,
-  Star,
   Users,
   CalendarCheck,
   GraduationCap,
   Landmark,
-  Store,
-  Download
+  Store
 } from 'lucide-react';
 import { companyInfo, commercialServices, images } from '../data/mock';
 import { useSeo } from '../seo/useSeo';
@@ -66,15 +64,6 @@ const CommercialPage = () => {
                 Schedule a Walk-Through
                 <ArrowRight size={20} />
               </Link>
-              <a
-                href="/capability-statement.txt"
-                download
-                className="btn-secondary text-lg py-4 px-8"
-                data-testid="commercial-download-capability-btn"
-              >
-                <Download size={20} />
-                Capability Statement
-              </a>
             </div>
           </div>
         </div>
@@ -144,14 +133,6 @@ const CommercialPage = () => {
                 alt="Professional Cleaning Team"
                 className="rounded-2xl w-full"
               />
-              <div className="absolute -bottom-6 -right-6 bg-[#66CC33] rounded-2xl p-6 shadow-xl">
-                <div className="flex items-center gap-2 mb-2">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} size={18} className="fill-[#0a0a1a] text-[#0a0a1a]" />
-                  ))}
-                </div>
-                <div className="text-[#0a0a1a] font-semibold">Consistently Rated 4.5/5</div>
-              </div>
             </div>
 
             <div>

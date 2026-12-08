@@ -61,3 +61,10 @@ Home · Commercial · Residential · About · Client Feedback (`/feedback`) · C
 - Quote alerts: Emergent managed email (EMERGENT_EMAIL_KEY, EMAIL_FROM_NAME, QUOTE_ALERT_EMAIL=info@theangelhousecleaning.com). Sent in a background task with retries; emailSent flag. Partner inquiries and reviews send no alerts (review alerts paused).
 - Live tests 2026-12-07: "TEST Residential Quote - please ignore" (Frisco, Text) and "TEST Commercial Quote - please ignore" (McKinney, no preference) both emailSent=True.
 - Backlog: real crew photo; review alerts (paused); Google review URL; branded capability PDF; Search Console + GBP setup by the owners.
+
+## 2026-12-08 — Content corrections
+- Public email is now info@theangelhousecleaning.com (mock.js companyInfo). Quote alerts still go to info@ through QUOTE_ALERT_EMAIL.
+- Capability statement section and links removed; the draft file moved to /app/memory/capability-statement-draft.txt, to restore when the branded PDF arrives.
+- Removed the 4.5 rating badges (Home, Commercial, About) and the mock testimonials. /feedback form and approved-review display kept.
+- Removed the "Primary Focus" badge. New intro line: "We offer commercial cleaning for offices and facilities, plus recurring, deep, and move-out cleaning for homes across North Dallas."
+- Hero alt text: "Cleaning team in an office lobby".

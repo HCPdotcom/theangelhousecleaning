@@ -9,24 +9,21 @@ import {
   Clock,
   Users,
   Sparkles,
-  Star,
   Phone,
   Stethoscope,
   Store,
   GraduationCap,
   Landmark,
-  ClipboardList,
   UserCheck,
   CalendarCheck,
   BarChart3,
   Scaling,
-  Download,
   MapPin,
   FileSearch,
   PenTool,
   Repeat
 } from 'lucide-react';
-import { companyInfo, images, testimonials } from '../data/mock';
+import { companyInfo, images } from '../data/mock';
 import { useSeo } from '../seo/useSeo';
 
 const industries = [
@@ -58,7 +55,7 @@ const HomePage = () => {
       {/* Hero */}
       <section className="relative min-h-screen flex items-center" data-testid="home-hero">
         <div className="absolute inset-0">
-          <img src={images.hero} alt="The Angel House Cleaning crew in an office lobby" className="w-full h-full object-cover" />
+          <img src={images.hero} alt="Cleaning team in an office lobby" className="w-full h-full object-cover" />
           <div className="absolute inset-0 hero-overlay" />
         </div>
 
@@ -114,7 +111,7 @@ const HomePage = () => {
               A Commercial Cleaning Partner — Not a Vendor
             </h2>
             <p className="text-[#a0a0b0] text-lg max-w-2xl mx-auto">
-              Our focus is commercial facility services: the rigor, insurance, and consistency buildings require. We also serve a select number of residential clients to the same standard.
+              We offer commercial cleaning for offices and facilities, plus recurring, deep, and move-out cleaning for homes across North Dallas.
             </p>
           </div>
 
@@ -123,12 +120,6 @@ const HomePage = () => {
               <div className="relative h-72 overflow-hidden">
                 <img src={images.commercial} alt="Commercial Cleaning" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a1a] to-transparent" />
-                <div className="absolute bottom-4 left-4 right-4">
-                  <div className="inline-flex items-center gap-2 bg-[#66CC33] text-[#0a0a1a] rounded-full px-4 py-2 font-semibold text-sm">
-                    <Building2 size={18} />
-                    Primary Focus
-                  </div>
-                </div>
               </div>
               <div className="p-8">
                 <h3 className="font-display text-3xl font-bold text-white mb-4">Commercial &amp; Facility Services</h3>
@@ -159,7 +150,7 @@ const HomePage = () => {
                   Residential
                 </h3>
                 <p className="text-[#a0a0b0] mb-6 leading-relaxed text-sm">
-                  Recurring, deep, and move-in / move-out cleaning for a select group of homeowners — the same professional standard as our commercial clients.
+                  Recurring, deep, and move-out cleaning for homes across North Dallas.
                 </p>
                 <Link to="/residential" className="btn-secondary w-full justify-center text-sm" data-testid="home-residential-cta">
                   Residential Services
@@ -273,45 +264,6 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Capability Statement */}
-      <section className="py-20 bg-[#0a0a1a]" data-testid="home-capability">
-        <div className="max-w-6xl mx-auto px-6 lg:px-8">
-          <div className="card-dark border-[#66CC33]/30 p-10 md:p-12 relative overflow-hidden">
-            <div className="absolute -top-24 -right-24 w-72 h-72 bg-[#66CC33] rounded-full opacity-10 blur-3xl" />
-            <div className="relative grid md:grid-cols-[1fr_auto] gap-8 items-center">
-              <div>
-                <div className="inline-flex items-center gap-2 bg-[#66CC33]/10 border border-[#66CC33]/30 rounded-full px-3 py-1 mb-4">
-                  <ClipboardList size={14} className="text-[#66CC33]" />
-                  <span className="text-[#66CC33] text-xs font-semibold uppercase tracking-wider">Capability Statement</span>
-                </div>
-                <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">
-                  Evaluating vendors? Download our Capability Statement.
-                </h2>
-                <p className="text-[#a0a0b0] leading-relaxed max-w-2xl">
-                  A single-page overview of our services, designations, service area, NAICS codes, and points of contact — prepared for procurement teams, property managers, and government buyers.
-                </p>
-                <div className="flex flex-wrap gap-2 mt-5">
-                  <span className="text-xs font-semibold bg-[#191970] text-white border border-[#66CC33]/30 px-3 py-1 rounded-full">Commercial Janitorial</span>
-                  <span className="text-xs font-semibold bg-[#191970] text-white border border-[#66CC33]/30 px-3 py-1 rounded-full">Medical &amp; Dental</span>
-                  <span className="text-xs font-semibold bg-[#191970] text-white border border-[#66CC33]/30 px-3 py-1 rounded-full">Educational &amp; Government</span>
-                </div>
-              </div>
-              <div className="flex md:justify-end">
-                <a
-                  href="/capability-statement.txt"
-                  download
-                  className="btn-primary text-base py-4 px-7 whitespace-nowrap"
-                  data-testid="download-capability-btn"
-                >
-                  <Download size={18} />
-                  Download Capability Statement
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Service Area */}
       <section className="py-20 bg-[#12122a]" data-testid="home-service-area">
         <div className="max-w-6xl mx-auto px-6 lg:px-8 text-center">
@@ -392,45 +344,7 @@ const HomePage = () => {
                 <div className="text-[#66CC33] text-4xl font-bold">{new Date().getFullYear() - companyInfo.foundedYear}+</div>
                 <div className="text-white/80 text-sm">Years of Service</div>
               </div>
-              <div className="absolute -top-4 -right-4 bg-[#66CC33] rounded-2xl p-4 shadow-xl">
-                <div className="flex items-center gap-1 mb-1">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} size={16} className="fill-[#0a0a1a] text-[#0a0a1a]" />
-                  ))}
-                </div>
-                <div className="text-[#0a0a1a] text-sm font-semibold">4.5/5 Rating</div>
-              </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="py-24 bg-[#12122a]">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <span className="text-[#66CC33] font-semibold text-sm uppercase tracking-wider">Testimonials</span>
-            <h2 className="font-display text-4xl md:text-5xl font-bold text-white mt-4">
-              What Our Clients Say
-            </h2>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {testimonials.map((testimonial) => (
-              <div key={testimonial.id} className="card-dark p-8">
-                <div className="flex items-center gap-1 mb-6">
-                  {[...Array(testimonial.rating)].map((_, i) => (
-                    <Star key={i} size={18} className="fill-[#66CC33] text-[#66CC33]" />
-                  ))}
-                </div>
-                <p className="text-white/90 mb-6 leading-relaxed italic">"{testimonial.text}"</p>
-                <div>
-                  <div className="text-white font-semibold">{testimonial.name}</div>
-                  <div className="text-[#a0a0b0] text-sm">{testimonial.role}</div>
-                  <div className="text-[#66CC33] text-sm">{testimonial.company}</div>
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </section>

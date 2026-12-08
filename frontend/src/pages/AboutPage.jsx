@@ -9,7 +9,6 @@ import {
   Phone,
   Users,
   Clock,
-  Star,
   Heart
 } from 'lucide-react';
 import { companyInfo, images } from '../data/mock';
@@ -143,19 +142,12 @@ const AboutPage = () => {
       {/* Stats Section */}
       <section className="py-20 bg-[#191970]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
             <div className="text-center">
               <div className="text-[#66CC33] text-5xl md:text-6xl font-bold mb-2">
                 {new Date().getFullYear() - companyInfo.foundedYear}+
               </div>
               <div className="text-white/80">Years in Business</div>
-            </div>
-            <div className="text-center">
-              <div className="text-[#66CC33] text-5xl md:text-6xl font-bold mb-2">4.5</div>
-              <div className="text-white/80 flex items-center justify-center gap-1">
-                <Star className="fill-[#66CC33] text-[#66CC33]" size={16} />
-                Star Rating
-              </div>
             </div>
             <div className="text-center">
               <div className="text-[#66CC33] text-5xl md:text-6xl font-bold mb-2">1000+</div>

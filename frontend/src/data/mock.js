@@ -4,7 +4,7 @@ export const companyInfo = {
   name: "The Angel House Cleaning",
   tagline: "Quality Within Reach",
   phone: "972-836-8242",
-  email: "theangelhc@gmail.com",
+  email: "info@theangelhousecleaning.com",
   address: {
     street: "5465 Legacy Drive Suite 650",
     city: "Plano",
@@ -117,33 +117,6 @@ export const whyChooseUs = [
     title: "Since 2005",
     description: "Nearly two decades of trusted service across Dallas and North Dallas with a proven track record.",
     icon: "Award"
-  }
-];
-
-export const testimonials = [
-  {
-    id: 1,
-    name: "Sarah M.",
-    role: "Office Manager",
-    company: "Tech Solutions Inc.",
-    text: "The Angel House Cleaning has been maintaining our office for over 3 years. Their consistency and attention to detail is unmatched.",
-    rating: 5
-  },
-  {
-    id: 2,
-    name: "Dr. James R.",
-    role: "Practice Owner",
-    company: "Family Medical Center",
-    text: "Finding a cleaning service that understands medical office requirements was challenging until we found The Angel House Cleaning.",
-    rating: 5
-  },
-  {
-    id: 3,
-    name: "Michael T.",
-    role: "Property Manager",
-    company: "Premier Properties",
-    text: "Professional, reliable, and thorough. They handle multiple properties for us and never disappoint.",
-    rating: 5
   }
 ];
 
