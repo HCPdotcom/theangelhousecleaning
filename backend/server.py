@@ -332,7 +332,7 @@ async def create_review(payload: ReviewCreate):
 
     if payload.rating >= 4 and payload.consentPublish:
         routing = "promote"
-        message = "Thank you for your kind words! Would you share them on Google too?"
+        message = "Thank you for your kind words! We truly appreciate your feedback."
     elif payload.rating >= 4:
         routing = "thanks"
         message = "Thank you for sharing your experience with us."

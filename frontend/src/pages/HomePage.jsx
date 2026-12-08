@@ -21,7 +21,8 @@ import {
   MapPin,
   FileSearch,
   PenTool,
-  Repeat
+  Repeat,
+  ExternalLink,
 } from 'lucide-react';
 import { companyInfo, images } from '../data/mock';
 import { useSeo } from '../seo/useSeo';
@@ -346,6 +347,22 @@ const HomePage = () => {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="py-16 bg-[#12122a]" data-testid="home-google-reviews">
+        <div className="max-w-3xl mx-auto px-6 lg:px-8 text-center">
+          <h2 className="font-display text-3xl font-bold text-white mb-6">See What Our Clients Say</h2>
+          <a
+            href={companyInfo.googleMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary text-lg py-4 px-8"
+            data-testid="home-google-reviews-btn"
+          >
+            Read our reviews on Google
+            <ExternalLink size={20} />
+          </a>
         </div>
       </section>
 

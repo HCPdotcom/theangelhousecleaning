@@ -5,6 +5,7 @@ export const companyInfo = {
   tagline: "Quality Within Reach",
   phone: "972-836-8242",
   email: "info@theangelhousecleaning.com",
+  googleMapsUrl: "https://www.google.com/maps?cid=16062763867330341320",
   address: {
     street: "5465 Legacy Drive Suite 650",
     city: "Plano",

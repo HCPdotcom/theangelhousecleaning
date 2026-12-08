@@ -68,3 +68,9 @@ Home · Commercial · Residential · About · Client Feedback (`/feedback`) · C
 - Removed the 4.5 rating badges (Home, Commercial, About) and the mock testimonials. /feedback form and approved-review display kept.
 - Removed the "Primary Focus" badge. New intro line: "We offer commercial cleaning for offices and facilities, plus recurring, deep, and move-out cleaning for homes across North Dallas."
 - Hero alt text: "Cleaning team in an office lobby".
+
+## 2026-12-08 — Google reviews
+- companyInfo.googleMapsUrl = https://www.google.com/maps?cid=16062763867330341320 (confirmed listing).
+- Homepage: new "Read our reviews on Google" section/button (home-google-reviews-btn), placed before the final CTA.
+- /feedback thank-you screen: optional "Leave a Google review" button shown after every submission, whatever the rating (no review gating). Follow-up call/contact buttons still appear for 1–3 stars.
+- Verified live on mobile: both buttons open "The Angel House Cleaning - Google Maps". The live test review "TEST Please Reject" was rejected.

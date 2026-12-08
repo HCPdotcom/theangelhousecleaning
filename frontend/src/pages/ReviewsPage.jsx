@@ -20,17 +20,6 @@ import { useSeo } from '../seo/useSeo';
 
 const API_BASE = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
-// --- Google Review CTA ---------------------------------------------------
-// Shown only on 4-5 star submissions WITH publish consent (see backend
-// routing === 'promote'). When you have the real review URL, set it once
-// in /app/frontend/.env as REACT_APP_GOOGLE_REVIEW_URL and restart the
-// frontend — no code change required. Until then the CTA falls back to a
-// Google search for the business so the button still works.
-const GOOGLE_REVIEW_URL =
-  process.env.REACT_APP_GOOGLE_REVIEW_URL ||
-  'https://www.google.com/search?q=The+Angel+House+Cleaning+Plano+reviews';
-const GOOGLE_REVIEW_IS_PLACEHOLDER = !process.env.REACT_APP_GOOGLE_REVIEW_URL;
-
 const emptyForm = {
   firstName: '',
   lastInitialOrCompany: '',
@@ -253,7 +242,7 @@ const ReviewsPage = () => {
                       }`}
                       data-testid="review-service-commercial-btn"
                     >
-                      <Building2 size={18} /> Commercial
+                      <Building2 size={18} className="flex-shrink-0" /> Commercial
                     </button>
                     <button
                       type="button"
@@ -265,7 +254,7 @@ const ReviewsPage = () => {
                       }`}
                       data-testid="review-service-residential-btn"
                     >
-                      <HomeIcon size={18} /> Residential
+                      <HomeIcon size={18} className="flex-shrink-0" /> Residential
                     </button>
                   </div>
                 </div>
@@ -369,7 +358,7 @@ const ReviewsPage = () => {
 
 const ThankYou = ({ submission, onReset }) => {
   const { routing, message, rating } = submission;
-  const positive = routing === 'promote' || routing === 'thanks';
+  const positive = routing !== 'followup';
   return (
     <div className="card-dark p-10 md:p-12 text-center" data-testid="review-thank-you">
       <div className="w-16 h-16 rounded-full bg-[#66CC33]/15 flex items-center justify-center mx-auto mb-6">
@@ -379,42 +368,9 @@ const ThankYou = ({ submission, onReset }) => {
       <StarRow rating={rating} />
       <p className="text-[#a0a0b0] text-lg leading-relaxed mt-5 max-w-xl mx-auto">{message}</p>
 
-      {routing === 'promote' && (
-        <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-          <a
-            href={GOOGLE_REVIEW_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-primary py-3 px-6"
-            data-testid="leave-google-review-btn"
-          >
-            Leave a Google Review
-            <ExternalLink size={18} />
-          </a>
-          <button onClick={onReset} className="btn-secondary py-3 px-6" data-testid="review-another-btn">
-            Submit Another
-          </button>
-          {GOOGLE_REVIEW_IS_PLACEHOLDER && (
-            <p className="text-[#a0a0b0] text-xs mt-4 w-full text-center" data-testid="google-review-placeholder-note">
-              Google review link coming soon — this button currently routes to a Google search for our business.
-            </p>
-          )}
-        </div>
-      )}
-      {routing === 'thanks' && (
-        <div className="mt-8">
-          <button onClick={onReset} className="btn-secondary py-3 px-6" data-testid="review-another-btn">
-            Submit Another
-          </button>
-        </div>
-      )}
       {routing === 'followup' && (
         <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-          <a
-            href={`tel:${companyInfo.phone}`}
-            className="btn-primary py-3 px-6"
-            data-testid="thank-you-call-btn"
-          >
+          <a href={`tel:${companyInfo.phone}`} className="btn-primary py-3 px-6" data-testid="thank-you-call-btn">
             <Phone size={18} /> Call Us: {companyInfo.phone}
           </a>
           <Link to="/contact" className="btn-secondary py-3 px-6" data-testid="thank-you-contact-link">
@@ -422,6 +378,26 @@ const ThankYou = ({ submission, onReset }) => {
           </Link>
         </div>
       )}
+
+      <div className="mt-10 pt-8 border-t border-[#66CC33]/15" data-testid="google-review-optional">
+        <p className="text-[#a0a0b0] text-sm mb-4">Optional: you're also welcome to share your experience on Google.</p>
+        <div className="flex flex-col sm:flex-row gap-3 justify-center">
+          <a
+            href={companyInfo.googleMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-secondary py-3 px-6"
+            data-testid="leave-google-review-btn"
+          >
+            Leave a Google review
+            <ExternalLink size={18} />
+          </a>
+          <button onClick={onReset} className="btn-secondary py-3 px-6" data-testid="review-another-btn">
+            Submit Another
+          </button>
+        </div>
+        <p className="text-[#a0a0b0] text-xs mt-3">Tap “Write a review” once our Google listing opens.</p>
+      </div>
     </div>
   );
 };
